@@ -1,0 +1,99 @@
+/* Free healthcare-inspired theme based on "Mediplus" WordPress theme colors */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f8fb;
+    color: #2d3e50;
+    margin: 0;
+    padding: 0;
+}
+header, .header {
+    background: #1e90ff;
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(30,144,255,0.08);
+}
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(30,144,255,0.07);
+    padding: 2rem 2.5rem;
+}
+h1, h2, h3 {
+    color: #1e90ff;
+    font-weight: 600;
+}
+label {
+    color: #2d3e50;
+    font-weight: 500;
+}
+input, textarea, select {
+    border: 1px solid #bcd0e5;
+    border-radius: 6px;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    font-size: 1rem;
+    background: #f7fbff;
+    transition: border 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+    border: 1.5px solid #1e90ff;
+    outline: none;
+}
+button {
+    background: #1e90ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    margin-top: 1rem;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #176dc1;
+}
+a {
+    color: #1e90ff;
+    text-decoration: none;
+    font-weight: 500;
+}
+a:hover {
+    text-decoration: underline;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+th, td {
+    border: 1px solid #e3eaf1;
+    padding: 0.8rem;
+    text-align: left;
+}
+th {
+    background: #eaf6ff;
+    color: #1e90ff;
+}
+tr:nth-child(even) {
+    background: #f7fbff;
+}
+.message {
+    color: #27ae60;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+.selected-area {
+    color: #e74c3c;
+    font-weight: bold;
+}

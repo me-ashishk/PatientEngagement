@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="600" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+  <g id="body">
+    <ellipse id="head" cx="150" cy="60" rx="35" ry="40" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+    <rect id="torso" x="110" y="100" width="80" height="160" rx="40" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+    <rect id="left_arm" x="60" y="110" width="40" height="140" rx="20" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+    <rect id="right_arm" x="200" y="110" width="40" height="140" rx="20" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+    <rect id="left_leg" x="110" y="260" width="30" height="180" rx="15" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+    <rect id="right_leg" x="160" y="260" width="30" height="180" rx="15" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+  </g>
+</svg>

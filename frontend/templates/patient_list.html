@@ -1,0 +1,35 @@
+<head>
+    <meta charset="UTF-8">
+    <title>All Patients</title>
+    <link rel="stylesheet" href="/static/healthcare.css">
+ </head>
+    <header class="header">Patient Engagement Portal</header>
+    <div class="container">
+    <h1>All Patient Records</h1>
+    <a href="/patient">Add New Patient</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>History</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in patients %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.gender }}</td>
+                <td>{{ p.history }}</td>
+                <td><a href="/symptoms/{{ loop.index0 }}">Capture Symptoms</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No records found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Capture Symptoms</title>
+    <link rel="stylesheet" href="/static/healthcare.css">
+</head>
+        .actions { margin-top: 20px; }
+    <header class="header">Patient Engagement Portal</header>
+    <div class="container">
+        <h1>Capture Symptoms for Patient</h1>
+        <form id="symptomForm" method="post">
+        <input type="hidden" name="patient_id" value="{{ patient_id }}">
+        <input type="hidden" id="areas" name="areas">
+        <div class="outline">
+            <h3>Click on the body to select pain areas</h3>
+            <div style="margin-bottom: 10px; font-size: 1.1em;">
+                <strong>Patient:</strong> {{ patient_name }} &nbsp; <strong>Age:</strong> {{ patient_age }}
+            </div>
+            <svg id="bodymap" width="300" height="600" viewBox="0 0 300 600">
+              <ellipse id="head" cx="150" cy="60" rx="35" ry="40" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Head')" style="cursor:pointer"/>
+              <rect id="torso" x="110" y="100" width="80" height="160" rx="40" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Torso')" style="cursor:pointer"/>
+              <rect id="left_arm" x="60" y="110" width="40" height="140" rx="20" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Left Arm')" style="cursor:pointer"/>
+              <rect id="right_arm" x="200" y="110" width="40" height="140" rx="20" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Right Arm')" style="cursor:pointer"/>
+              <rect id="left_leg" x="110" y="260" width="30" height="180" rx="15" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Left Leg')" style="cursor:pointer"/>
+              <rect id="right_leg" x="160" y="260" width="30" height="180" rx="15" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Right Leg')" style="cursor:pointer"/>
+            </svg>
+        </div>
+        <div class="actions">
+            <span>Selected Areas: <span id="selected" class="selected-area"></span></span><br>
+            <button type="button" onclick="submitForm()">Submit</button>
+            <button type="button" onclick="clearSelection()">Clear</button>
+        </div>
+<head>
+    <meta charset="UTF-8">
+    <title>Capture Symptoms</title>
+    <link rel="stylesheet" href="/static/healthcare.css">
+    <script>
+        let selectedAreas = [];
+        const regionMap = {
+            'Head': 'head',
+            'Torso': 'torso',
+            'Left Arm': 'left_arm',
+            'Right Arm': 'right_arm',
+            'Left Leg': 'left_leg',
+            'Right Leg': 'right_leg'
+        };
+        function selectArea(area) {
+            const region = document.getElementById(regionMap[area]);
+            if (!selectedAreas.includes(area)) {
+                selectedAreas.push(area);
+                if (region) region.setAttribute('fill', '#ff4d4d');
+            } else {
+                // Deselect if already selected
+                selectedAreas = selectedAreas.filter(a => a !== area);
+                if (region) region.setAttribute('fill', '#ffe0bd');
+            }
+            document.getElementById('selected').innerText = selectedAreas.join(', ');
+        }
+        function clearSelection() {
+            Object.values(regionMap).forEach(id => {
+                const region = document.getElementById(id);
+                if (region) region.setAttribute('fill', '#ffe0bd');
+            });
+            selectedAreas = [];
+            document.getElementById('selected').innerText = '';
+        }
+        function submitForm() {
+            document.getElementById('areas').value = selectedAreas.join(',');
+            document.getElementById('symptomForm').submit();
+        }
+        window.onload = function() {
+            selectedAreas = JSON.parse('{{ selected_areas|tojson|safe }}');
+            document.getElementById('selected').innerText = selectedAreas.join(', ');
+            selectedAreas.forEach(function(area) {
+                const region = document.getElementById(regionMap[area]);
+                if (region) region.setAttribute('fill', '#ff4d4d');
+            });
+        };
+    </script>
+</head>
+<body>
+    <header class="header">Patient Engagement Portal</header>
+    <div class="container">
+        <h1>Capture Symptoms for Patient</h1>
+        <form id="symptomForm" method="post">
+            <input type="hidden" name="patient_id" value="{{ patient_id }}">
+            <input type="hidden" id="areas" name="areas">
+            <div class="outline">
+                <h3>Click on the body to select pain areas</h3>
+                <svg id="bodymap" width="300" height="600" viewBox="0 0 300 600">
+                  <ellipse id="head" cx="150" cy="60" rx="35" ry="40" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Head')" style="cursor:pointer"/>
+                  <rect id="torso" x="110" y="100" width="80" height="160" rx="40" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Torso')" style="cursor:pointer"/>
+                  <rect id="left_arm" x="60" y="110" width="40" height="140" rx="20" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Left Arm')" style="cursor:pointer"/>
+                  <rect id="right_arm" x="200" y="110" width="40" height="140" rx="20" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Right Arm')" style="cursor:pointer"/>
+                  <rect id="left_leg" x="110" y="260" width="30" height="180" rx="15" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Left Leg')" style="cursor:pointer"/>
+                  <rect id="right_leg" x="160" y="260" width="30" height="180" rx="15" fill="#ffe0bd" stroke="#333" stroke-width="2" onclick="selectArea('Right Leg')" style="cursor:pointer"/>
+                </svg>
+            </div>
+            <div class="actions">
+                <span>Selected Areas: <span id="selected" class="selected-area"></span></span><br>
+                <button type="button" onclick="submitForm()">Submit</button>
+                <button type="button" onclick="clearSelection()">Clear</button>
+            </div>
+        </form>
+        <a href="/patients">Back to Patient List</a>
+    </div>

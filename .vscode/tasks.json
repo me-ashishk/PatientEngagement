@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Flask Frontend",
+      "type": "shell",
+      "command": "python frontend/app.py",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Node Backend",
+      "type": "shell",
+      "command": "node backend/index.js",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
