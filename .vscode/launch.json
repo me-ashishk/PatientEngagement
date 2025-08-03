@@ -1,0 +1,19 @@
+    {
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "name": "Python: Flask (OAuth Local)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/frontend/app.py",
+            "env": {
+                "OAUTHLIB_INSECURE_TRANSPORT": "1"
+            },
+            "args": [
+                "run"
+            ],
+            "jinja": true
+        }
+    ]
+}

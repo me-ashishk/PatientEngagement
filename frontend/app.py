@@ -1,17 +1,64 @@
-from flask import Flask, render_template, request, redirect, url_for
-from patient_data import add_patient, get_all_patients
+
+from flask import Flask, render_template, request, redirect, url_for, session
+from flask_dance.contrib.google import make_google_blueprint, google
+from flask_dance.contrib.facebook import make_facebook_blueprint, facebook
 import requests
 
-app = Flask(__name__)
 
+app = Flask(__name__)
+app.secret_key = "supersecretkey"  # Change this in production
+
+# OAuth setup (replace client_id and client_secret with your actual values)
+google_bp = make_google_blueprint(
+    client_id="699501037134-g3virv6eqp1j09a2tnfbt20407u11uaa.apps.googleusercontent.com",
+    client_secret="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",
+    scope=[
+        "https://www.googleapis.com/auth/userinfo.email",
+        "openid",
+        "https://www.googleapis.com/auth/userinfo.profile"
+    ]
+)
+facebook_bp = make_facebook_blueprint(
+    client_id="FACEBOOK_CLIENT_ID",
+    client_secret="FACEBOOK_CLIENT_SECRET",
+    scope=["email"]
+)
+
+app.register_blueprint(google_bp, url_prefix="/google_login")
+app.register_blueprint(facebook_bp, url_prefix="/facebook_login")
+
+# Debug: print all registered routes
+print("Registered routes:")
+print(app.url_map)
+
+
+
+def get_logged_in_user():
+    # Check Google login
+    if google.authorized:
+        resp = google.get("/oauth2/v2/userinfo")
+        if resp.ok:
+            info = resp.json()
+            return {"provider": "google", "name": info.get("name"), "email": info.get("email")}
+    # Check Facebook login
+    if facebook.authorized:
+        resp = facebook.get("/me?fields=name,email")
+        if resp.ok:
+            info = resp.json()
+            return {"provider": "facebook", "name": info.get("name"), "email": info.get("email")}
+    return None
 
 @app.route('/')
 def home():
-    return render_template('home.html')
+    user = get_logged_in_user()
+    return render_template('home.html', user=user)
 
 # Patient page for demographics and history
 @app.route('/patient', methods=['GET', 'POST'])
 def patient():
+    user = get_logged_in_user()
+    if not user:
+        return redirect(url_for('login'))
     message = None
     API_BASE = 'http://localhost:3001/api'
     if request.method == 'POST':
@@ -34,24 +81,30 @@ def patient():
                 message = f"Error saving patient: {resp.text}"
         elif request.form.get('action') == 'clear':
             return redirect(url_for('patient'))
-    return render_template('patient.html', message=message)
+    return render_template('patient.html', message=message, user=user)
 
 # Route to view all patients
 # Route to view all patients
 @app.route('/patients')
 def patients_list():
+    user = get_logged_in_user()
+    if not user:
+        return redirect(url_for('login'))
     API_BASE = 'http://localhost:3001/api'
     resp = requests.get(f'{API_BASE}/patients')
     if resp.status_code == 200:
         all_patients = resp.json()
     else:
         all_patients = []
-    return render_template('patient_list.html', patients=all_patients)
+    return render_template('patient_list.html', patients=all_patients, user=user)
 
 
 # Route to capture symptoms for a patient
 @app.route('/symptoms/<int:patient_id>', methods=['GET', 'POST'])
 def symptoms(patient_id):
+    user = get_logged_in_user()
+    if not user:
+        return redirect(url_for('login'))
     message = None
     API_BASE = 'http://localhost:3001/api'
     # Fetch patient info
@@ -87,8 +140,18 @@ def symptoms(patient_id):
         message=message,
         selected_areas=selected_areas,
         patient_name=patient.get('name', ''),
-        patient_age=patient.get('age', '')
+        patient_age=patient.get('age', ''),
+        user=user
     )
+@app.route('/login')
+def login():
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    # Revoke tokens and clear session
+    session.clear()
+    return redirect(url_for('home'))
 
 if __name__ == '__main__':
     app.run(debug=True)
