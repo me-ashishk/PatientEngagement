@@ -1,14 +1,18 @@
     {
     "version": "0.2.0",
     "configurations": [
-        
+
         {
             "name": "Python: Flask (OAuth Local)",
             "type": "python",
             "request": "launch",
             "program": "${workspaceFolder}/frontend/app.py",
             "env": {
-                "OAUTHLIB_INSECURE_TRANSPORT": "1"
+                "OAUTHLIB_INSECURE_TRANSPORT": "1",
+                "GOOGLE_CLIENT_ID": "your-google-client-id",
+                "GOOGLE_CLIENT_SECRET": "your-google-client-secret",
+                "FACEBOOK_CLIENT_ID": "your-facebook-client-id",
+                "FACEBOOK_CLIENT_SECRET": "your-facebook-client-secret"
             },
             "args": [
                 "run"

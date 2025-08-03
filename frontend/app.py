@@ -2,16 +2,20 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_dance.contrib.google import make_google_blueprint, google
 from flask_dance.contrib.facebook import make_facebook_blueprint, facebook
+
+import os
+from dotenv import load_dotenv
 import requests
 
 
+load_dotenv()
 app = Flask(__name__)
 app.secret_key = "supersecretkey"  # Change this in production
 
 # OAuth setup (replace client_id and client_secret with your actual values)
 google_bp = make_google_blueprint(
-    client_id="699501037134-g3virv6eqp1j09a2tnfbt20407u11uaa.apps.googleusercontent.com",
-    client_secret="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",
+    client_id=os.environ.get("GOOGLE_CLIENT_ID"),
+    client_secret=os.environ.get("GOOGLE_CLIENT_SECRET"),
     scope=[
         "https://www.googleapis.com/auth/userinfo.email",
         "openid",
@@ -19,8 +23,8 @@ google_bp = make_google_blueprint(
     ]
 )
 facebook_bp = make_facebook_blueprint(
-    client_id="FACEBOOK_CLIENT_ID",
-    client_secret="FACEBOOK_CLIENT_SECRET",
+    client_id=os.environ.get("FACEBOOK_CLIENT_ID"),
+    client_secret=os.environ.get("FACEBOOK_CLIENT_SECRET"),
     scope=["email"]
 )
 
